@@ -1,4 +1,4 @@
-import Head from 'next/head';
+import { createFileRoute } from '@tanstack/react-router';
 
 const Market = () => {
 	return (
@@ -15,38 +15,6 @@ const Market = () => {
 				overflowY: 'scroll',
 			}}
 		>
-			<Head>
-				<title>Introducing Market</title>
-				<meta name='title' content='Introducing Market' />
-				<meta
-					name='description'
-					content='Market is a new mobile e-commerce solution for Nigerians.'
-				/>
-
-				<meta property='og:type' content='website' />
-				<meta property='og:url' content='https://overt.dev/market' />
-				<meta property='og:title' content='Introducing Market' />
-				<meta
-					property='og:description'
-					content='Market is a new mobile e-commerce solution for Nigerians.'
-				/>
-				<meta
-					property='og:image'
-					content='https://overt.dev/static/introducing-market.jpeg'
-				/>
-
-				<meta property='twitter:card' content='summary_large_image' />
-				<meta property='twitter:url' content='https://overt.dev/market' />
-				<meta property='twitter:title' content='Introducing Market' />
-				<meta
-					property='twitter:description'
-					content='Market is a new mobile e-commerce solution for Nigerians.'
-				/>
-				<meta
-					property='twitter:image'
-					content='https://overt.dev/static/introducing-market.jpeg'
-				/>
-			</Head>
 			<p>
 				The online shopping experience in Nigeria today is much worse than it
 				could be. From discovering and curating a list of trusted vendors across
@@ -89,4 +57,38 @@ const Market = () => {
 	);
 };
 
-export default Market;
+export const Route = createFileRoute('/market')({
+	head: () => ({
+		meta: [
+			{ title: 'Introducing Market' },
+			{ name: 'title', content: 'Introducing Market' },
+			{
+				name: 'description',
+				content: 'Market is a new mobile e-commerce solution for Nigerians.',
+			},
+			{ property: 'og:type', content: 'website' },
+			{ property: 'og:url', content: 'https://overt.dev/market' },
+			{ property: 'og:title', content: 'Introducing Market' },
+			{
+				property: 'og:description',
+				content: 'Market is a new mobile e-commerce solution for Nigerians.',
+			},
+			{
+				property: 'og:image',
+				content: 'https://overt.dev/static/introducing-market.jpeg',
+			},
+			{ property: 'twitter:card', content: 'summary_large_image' },
+			{ property: 'twitter:url', content: 'https://overt.dev/market' },
+			{ property: 'twitter:title', content: 'Introducing Market' },
+			{
+				property: 'twitter:description',
+				content: 'Market is a new mobile e-commerce solution for Nigerians.',
+			},
+			{
+				property: 'twitter:image',
+				content: 'https://overt.dev/static/introducing-market.jpeg',
+			},
+		],
+	}),
+	component: Market,
+});

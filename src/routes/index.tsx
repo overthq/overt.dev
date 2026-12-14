@@ -1,47 +1,13 @@
-import React from 'react';
-import Head from 'next/head';
+import { createFileRoute } from '@tanstack/react-router';
+import homeCss from '../home.css?url';
 
 const links = {
 	GitHub: 'https://github.com/overthq',
-	// Discord: 'https://discord.gg/t6wVzUh',
 	Twitter: 'https://twitter.com/overt_hq',
 };
 
 const Home = () => (
 	<main>
-		<style jsx global>{`
-			main {
-				max-width: 700px;
-				width: 100%;
-				margin: 0 auto;
-				font-size: 18px;
-				font-family: Georgia;
-				color: #2d2d2d;
-				line-height: 36px;
-				padding: 0 15px;
-				overflow-y: scroll;
-			}
-
-			.links-container {
-				display: flex;
-				justify-content: center;
-				margin: 20px 0;
-			}
-
-			a {
-				text-decoration: none;
-				border-bottom: 1px dotted #505050;
-				color: inherit;
-				line-height: 18px;
-			}
-
-			.link {
-				margin: 0 15px;
-			}
-		`}</style>
-		<Head>
-			<title>Overt | The future is open-source.</title>
-		</Head>
 		<p>
 			In today's world, most innovative software is hidden as proprietary
 			software, to ensure that it maintains its monopolistic value to its
@@ -79,4 +45,10 @@ const Home = () => (
 	</main>
 );
 
-export default Home;
+export const Route = createFileRoute('/')({
+	head: () => ({
+		meta: [{ title: 'Overt | The future is open-source.' }],
+		links: [{ rel: 'stylesheet', href: homeCss }],
+	}),
+	component: Home,
+});

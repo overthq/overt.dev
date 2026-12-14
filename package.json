@@ -2,25 +2,28 @@
 	"name": "overt-website",
 	"version": "0.1.0",
 	"private": true,
-	"dependencies": {
-		"eslint-config-next": "^14.2.3",
-		"next": "^14.2.3",
-		"react": "^18.3.1",
-		"react-dom": "^18.3.1"
-	},
+	"type": "module",
 	"scripts": {
-		"dev": "next",
-		"start": "next start",
-		"build": "next build",
+		"dev": "vite dev",
+		"start": "vite preview",
+		"build": "vite build",
+		"typecheck": "tsc --noEmit",
 		"lint": "prettier --write 'src/**/*.{ts,tsx,json}'"
 	},
-	"devDependencies": {
-		"@types/jest": "^25.2.3",
-		"@types/node": "^13.1.1",
-		"@types/react": "^16.9.35",
-		"@types/react-dom": "^16.9.8",
-		"babel-jest": "^24.9.0",
-		"typescript": "^4.7.4"
+	"packageManager": "bun@1.4.5",
+	"dependencies": {
+		"@tanstack/react-router": "^1.171.0",
+		"@tanstack/react-start": "^1.170.1",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1"
 	},
-	"packageManager": "yarn@1.22.19"
+	"devDependencies": {
+		"@types/node": "22",
+		"@types/react": "^19.3.3",
+		"@types/react-dom": "^19.3.0",
+		"@vitejs/plugin-react": "^6.3.1",
+		"prettier": "^3.10.3",
+		"typescript": "^7.0.2",
+		"vite": "^8.4.2"
+	}
 }
